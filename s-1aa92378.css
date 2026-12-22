@@ -155,7 +155,7 @@ sup.o { font-size: .66em; line-height: 0; vertical-align: .42em; }
 .modele { border: 1px solid var(--bord); border-radius: var(--r-panneau); background: #fff; box-shadow: var(--ombre-flottant); margin-block: 2em !important; overflow: hidden; }
 .modele__h { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px 24px; border-bottom: 1px solid var(--bord); background: var(--souple); }
 .modele__h h3 { margin: 0; font-size: 18px; }
-.modele__h .btn { height: 40px; padding: 0 16px; font-size: 14.5px; }
+.modele__h .btn { flex: none; height: 40px; padding: 0 16px; font-size: 14.5px; }
 .modele__o { padding: 16px 24px 0; font-size: 16px; color: var(--sourdine); }
 .modele__o b { font-weight: 500; color: var(--encre-forte); }
 .modele__c { padding: 16px 24px 24px; font-size: 16.5px; line-height: 1.65; white-space: pre-line; }
@@ -255,11 +255,12 @@ a:hover > .lire svg, a:hover .lire svg, .lire:hover svg { transform: translateX(
 .rub__d { max-width: 60ch; margin-top: 14px; font-size: 18px; line-height: 1.55; color: var(--sourdine); text-wrap: pretty; }
 .mur { margin-top: 38px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 28px; align-items: start; }
 .mur > .carte { grid-column: span 4; }
-.mur > .carte:nth-child(5n + 1), .mur > .carte:nth-child(5n + 2) { grid-column: span 6; }
-.mur > .carte:nth-child(5n + 1) .carte__v img, .mur > .carte:nth-child(5n + 2) .carte__v img { aspect-ratio: 3 / 2; }
-.mur > .carte:nth-child(5n + 1) .carte__t, .mur > .carte:nth-child(5n + 2) .carte__t { font-size: clamp(23px, 2.2vw, 28px); }
-@media (max-width: 860px) { .mur { gap: 36px 20px; } .mur > .carte, .mur > .carte:nth-child(n) { grid-column: span 6; } }
-@media (max-width: 560px) { .mur > .carte, .mur > .carte:nth-child(n) { grid-column: 1 / -1; } }
+.mur > .carte .carte__t { font-size: clamp(20px, 1.8vw, 24px); }
+.mur > .carte--duo { grid-column: span 6; }
+.mur > .carte--duo .carte__v img { aspect-ratio: 3 / 2; }
+.mur > .carte--duo .carte__t { font-size: clamp(23px, 2.2vw, 28px); }
+@media (max-width: 860px) { .mur { gap: 36px 20px; } .mur > .carte { grid-column: span 6; } }
+@media (max-width: 560px) { .mur > .carte { grid-column: 1 / -1; } }
 .lignes { margin-top: 32px; border-top: 1px solid var(--bord); }
 .ligne { display: grid; grid-template-columns: 168px minmax(0, 1fr) 24px; gap: 28px; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--bord); }
 .ligne img { width: 168px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; background: var(--survol); }
@@ -306,10 +307,6 @@ a:hover > .lire svg, a:hover .lire svg, .lire:hover svg { transform: translateX(
   .mur--1.mur--inverse .carte__v { grid-column: 2; }
   .mur--1.mur--inverse .carte__t, .mur--1.mur--inverse .carte__d, .mur--1.mur--inverse .carte__s { grid-column: 1; }
 }
-.mur--3 > .carte:nth-child(n), .mur--6 > .carte:nth-child(n) { grid-column: span 4; }
-.mur--3 > .carte:nth-child(n) .carte__t, .mur--6 > .carte:nth-child(n) .carte__t { font-size: clamp(20px, 1.8vw, 24px); }
-@media (max-width: 860px) { .mur > .carte:nth-child(n) { grid-column: span 6; } }
-@media (max-width: 560px) { .mur > .carte:nth-child(n) { grid-column: 1 / -1; } }
 .simple.lavis::before { bottom: auto; height: 520px; }
 .affiche .affiche__v, .affiche img { width: 100%; }
 .affiche img { aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--r-panneau); }
