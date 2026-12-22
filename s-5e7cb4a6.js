@@ -9,7 +9,7 @@
   }
   document.querySelectorAll('[data-copier]').forEach(function (x) {
     x.addEventListener('click', function () {
-      var t = x.closest('.modele').querySelector('.modele__c').innerText, s = x.querySelector('span');
+      var t = x.closest('.modele').querySelector('.modele__c').innerText.replace(/[\u00a0\u202f]/g, ' ').trim(), s = x.querySelector('span');
       navigator.clipboard.writeText(t).then(function () { s.textContent = 'Copié'; setTimeout(function () { s.textContent = 'Copier'; }, 1800); });
     });
   });

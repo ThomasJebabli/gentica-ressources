@@ -98,6 +98,7 @@ sup.o { font-size: .66em; line-height: 0; vertical-align: .42em; }
 .vue img { width: 100%; border-radius: var(--r-carte); aspect-ratio: var(--ar, 3 / 2); object-fit: cover; background: var(--survol); }
 .vue--large img { border-radius: var(--r-panneau); }
 @media (min-width: 1040px) { .vue--large { width: calc(100% + 240px); margin-inline: -120px; } .avec-sommaire .vue--large { margin-inline: 0 -240px; } }
+.vue--vraie img { box-shadow: 0 0 0 1px rgba(20, 24, 60, .12); background: #fff; }
 .vue--duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 560px) { .vue--duo { grid-template-columns: minmax(0, 1fr); } }
 .points, .nombres, .coches { display: grid; gap: .62em; }
